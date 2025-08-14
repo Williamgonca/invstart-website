@@ -1,0 +1,163 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+  /* InvStart Color Palette */
+  --navy-blue: #1B263B;
+  --light-green: #A8DADC;
+  --white: #FFFFFF;
+  --light-gray: #F1FAEE;
+  
+  --background: var(--light-gray);
+  --foreground: var(--navy-blue);
+  --card: var(--white);
+  --card-foreground: var(--navy-blue);
+  --popover: var(--white);
+  --popover-foreground: var(--navy-blue);
+  --primary: var(--navy-blue);
+  --primary-foreground: var(--white);
+  --secondary: var(--light-green);
+  --secondary-foreground: var(--navy-blue);
+  --muted: var(--light-gray);
+  --muted-foreground: var(--navy-blue);
+  --accent: var(--light-green);
+  --accent-foreground: var(--navy-blue);
+  --destructive: #ef4444;
+  --border: #e5e7eb;
+  --input: var(--white);
+  --ring: var(--light-green);
+  --chart-1: var(--navy-blue);
+  --chart-2: var(--light-green);
+  --chart-3: #398AB9;
+  --chart-4: #457B9D;
+  --chart-5: #1D3557;
+  --sidebar: var(--white);
+  --sidebar-foreground: var(--navy-blue);
+  --sidebar-primary: var(--navy-blue);
+  --sidebar-primary-foreground: var(--white);
+  --sidebar-accent: var(--light-green);
+  --sidebar-accent-foreground: var(--navy-blue);
+  --sidebar-border: #e5e7eb;
+  --sidebar-ring: var(--light-green);
+}
+
+.dark {
+  --background: var(--navy-blue);
+  --foreground: var(--white);
+  --card: #2D3748;
+  --card-foreground: var(--white);
+  --popover: #2D3748;
+  --popover-foreground: var(--white);
+  --primary: var(--light-green);
+  --primary-foreground: var(--navy-blue);
+  --secondary: #4A5568;
+  --secondary-foreground: var(--white);
+  --muted: #4A5568;
+  --muted-foreground: #A0AEC0;
+  --accent: var(--light-green);
+  --accent-foreground: var(--navy-blue);
+  --destructive: #F56565;
+  --border: #4A5568;
+  --input: #2D3748;
+  --ring: var(--light-green);
+  --chart-1: var(--light-green);
+  --chart-2: var(--navy-blue);
+  --chart-3: #398AB9;
+  --chart-4: #457B9D;
+  --chart-5: #1D3557;
+  --sidebar: #2D3748;
+  --sidebar-foreground: var(--white);
+  --sidebar-primary: var(--light-green);
+  --sidebar-primary-foreground: var(--navy-blue);
+  --sidebar-accent: #4A5568;
+  --sidebar-accent-foreground: var(--white);
+  --sidebar-border: #4A5568;
+  --sidebar-ring: var(--light-green);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Inter', 'Montserrat', 'Open Sans', system-ui, sans-serif;
+  }
+}
+
+/* Custom InvStart Styles */
+.hero-gradient {
+  background: linear-gradient(135deg, var(--navy-blue) 0%, #457B9D 100%);
+}
+
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(27, 38, 59, 0.15);
+}
+
+.btn-primary {
+  background: var(--navy-blue);
+  color: var(--white);
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: #457B9D;
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: var(--light-green);
+  color: var(--navy-blue);
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: #8BC5C8;
+  transform: translateY(-2px);
+}
