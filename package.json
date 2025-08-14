@@ -2,6 +2,7 @@
   "name": "invstart",
   "private": true,
   "version": "0.0.0",
+  "homepage": "https://Williamgonca.github.io/invstart-website",
   "type": "module",
   "scripts": {
     "dev": "vite",
