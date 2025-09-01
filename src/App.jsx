@@ -1,8 +1,21 @@
 import { useState } from 'react'
+import { BrowserRouter as Router, Routes, Route, Link, useNavigate } from 'react-router-dom'
 import { Button } from '@/components/ui/button.jsx'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card.jsx'
 import { Menu, X, TrendingUp, Shield, DollarSign, BookOpen, Calculator, Users, Phone, Mail } from 'lucide-react'
 import './App.css'
+
+// Import das páginas
+import RendaFixaVariavel from './pages/RendaFixaVariavel.jsx'
+import TesouroCDB from './pages/TesouroCDB.jsx'
+import ComecandoCem from './pages/ComecandoCem.jsx'
+import Glossario from './pages/Glossario.jsx'
+import SegurancaInvestimentos from './pages/SegurancaInvestimentos.jsx'
+import PerfilInvestidor from './pages/PerfilInvestidor.jsx'
+
+// Import dos componentes de simuladores
+import SimuladorRendaFixa from './components/SimuladorRendaFixa.jsx'
+import CalculadoraJuros from './components/CalculadoraJuros.jsx'
 
 // Import das imagens
 import crescimentoFinanceiro from './assets/crescimento-financeiro.jpg'
@@ -12,66 +25,38 @@ import iconSecurity from './assets/icon-security.png'
 import iconGrowth from './assets/icon-growth.png'
 import iconEducation from './assets/icon-education.png'
 
-function App() {
+// Componente Header
+const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [currentPage, setCurrentPage] = useState('home')
-  const [investmentAmount, setInvestmentAmount] = useState(100)
-  const [investmentYears, setInvestmentYears] = useState(5)
 
-  // Função para calcular simulação de investimento
-  const calculateInvestment = () => {
-    const monthlyRate = 0.01 // 1% ao mês (12% ao ano)
-    const months = investmentYears * 12
-    const futureValue = investmentAmount * (((1 + monthlyRate) ** months - 1) / monthlyRate)
-    return futureValue.toFixed(2)
-  }
-
-  const Header = () => (
+  return (
     <header className="bg-white shadow-lg sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center py-4">
           <div className="flex items-center">
-            <h1 className="text-2xl font-bold text-primary">InvStart</h1>
+            <Link to="/" className="text-2xl font-bold text-primary">InvStart</Link>
           </div>
           
           {/* Desktop Navigation */}
           <nav className="hidden md:flex space-x-8">
-            <button 
-              onClick={() => setCurrentPage('home')}
-              className={`text-sm font-medium transition-colors hover:text-primary ${currentPage === 'home' ? 'text-primary' : 'text-gray-600'}`}
-            >
+            <Link to="/" className="text-sm font-medium transition-colors hover:text-primary text-gray-600">
               Início
-            </button>
-            <button 
-              onClick={() => setCurrentPage('about')}
-              className={`text-sm font-medium transition-colors hover:text-primary ${currentPage === 'about' ? 'text-primary' : 'text-gray-600'}`}
-            >
+            </Link>
+            <Link to="/sobre" className="text-sm font-medium transition-colors hover:text-primary text-gray-600">
               Sobre Nós
-            </button>
-            <button 
-              onClick={() => setCurrentPage('content')}
-              className={`text-sm font-medium transition-colors hover:text-primary ${currentPage === 'content' ? 'text-primary' : 'text-gray-600'}`}
-            >
+            </Link>
+            <Link to="/conteudo" className="text-sm font-medium transition-colors hover:text-primary text-gray-600">
               Conteúdo
-            </button>
-            <button 
-              onClick={() => setCurrentPage('tools')}
-              className={`text-sm font-medium transition-colors hover:text-primary ${currentPage === 'tools' ? 'text-primary' : 'text-gray-600'}`}
-            >
+            </Link>
+            <Link to="/ferramentas" className="text-sm font-medium transition-colors hover:text-primary text-gray-600">
               Ferramentas
-            </button>
-            <button 
-              onClick={() => setCurrentPage('plans')}
-              className={`text-sm font-medium transition-colors hover:text-primary ${currentPage === 'plans' ? 'text-primary' : 'text-gray-600'}`}
-            >
+            </Link>
+            <Link to="/planos" className="text-sm font-medium transition-colors hover:text-primary text-gray-600">
               Planos
-            </button>
-            <button 
-              onClick={() => setCurrentPage('contact')}
-              className={`text-sm font-medium transition-colors hover:text-primary ${currentPage === 'contact' ? 'text-primary' : 'text-gray-600'}`}
-            >
+            </Link>
+            <Link to="/contato" className="text-sm font-medium transition-colors hover:text-primary text-gray-600">
               Contato
-            </button>
+            </Link>
           </nav>
 
           {/* Mobile menu button */}
@@ -89,48 +74,44 @@ function App() {
         {isMenuOpen && (
           <div className="md:hidden">
             <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white border-t">
-              <button 
-                onClick={() => { setCurrentPage('home'); setIsMenuOpen(false); }}
-                className="block px-3 py-2 text-base font-medium text-gray-600 hover:text-primary"
-              >
+              <Link to="/" className="block px-3 py-2 text-base font-medium text-gray-600 hover:text-primary">
                 Início
-              </button>
-              <button 
-                onClick={() => { setCurrentPage('about'); setIsMenuOpen(false); }}
-                className="block px-3 py-2 text-base font-medium text-gray-600 hover:text-primary"
-              >
+              </Link>
+              <Link to="/sobre" className="block px-3 py-2 text-base font-medium text-gray-600 hover:text-primary">
                 Sobre Nós
-              </button>
-              <button 
-                onClick={() => { setCurrentPage('content'); setIsMenuOpen(false); }}
-                className="block px-3 py-2 text-base font-medium text-gray-600 hover:text-primary"
-              >
+              </Link>
+              <Link to="/conteudo" className="block px-3 py-2 text-base font-medium text-gray-600 hover:text-primary">
                 Conteúdo
-              </button>
-              <button 
-                onClick={() => { setCurrentPage('tools'); setIsMenuOpen(false); }}
-                className="block px-3 py-2 text-base font-medium text-gray-600 hover:text-primary"
-              >
+              </Link>
+              <Link to="/ferramentas" className="block px-3 py-2 text-base font-medium text-gray-600 hover:text-primary">
                 Ferramentas
-              </button>
-              <button 
-                onClick={() => { setCurrentPage('plans'); setIsMenuOpen(false); }}
-                className="block px-3 py-2 text-base font-medium text-gray-600 hover:text-primary"
-              >
+              </Link>
+              <Link to="/planos" className="block px-3 py-2 text-base font-medium text-gray-600 hover:text-primary">
                 Planos
-              </button>
-              <button 
-                onClick={() => { setCurrentPage('contact'); setIsMenuOpen(false); }}
-                className="block px-3 py-2 text-base font-medium text-gray-600 hover:text-primary"
-              >
+              </Link>
+              <Link to="/contato" className="block px-3 py-2 text-base font-medium text-gray-600 hover:text-primary">
                 Contato
-              </button>
+              </Link>
             </div>
           </div>
         )}
       </div>
     </header>
   )
+}
+
+// Componente Home Page
+const HomePage = () => {
+  const [investmentAmount, setInvestmentAmount] = useState(100)
+  const [investmentYears, setInvestmentYears] = useState(5)
+
+  // Função para calcular simulação de investimento
+  const calculateInvestment = () => {
+    const monthlyRate = 0.01 // 1% ao mês (12% ao ano)
+    const months = investmentYears * 12
+    const futureValue = investmentAmount * (((1 + monthlyRate) ** months - 1) / monthlyRate)
+    return futureValue.toFixed(2)
+  }
 
   const HeroSection = () => (
     <section className="hero-gradient text-white py-20">
@@ -143,13 +124,11 @@ function App() {
             <p className="text-xl md:text-2xl mb-8 text-gray-200">
               Descubra como sair da poupança e fazer seu dinheiro trabalhar por você.
             </p>
-            <Button 
-              size="lg" 
-              className="btn-secondary text-lg px-8 py-4 rounded-lg font-semibold"
-              onClick={() => setCurrentPage('content')}
-            >
-              Quero Aprender a Investir
-            </Button>
+            <Link to="/conteudo">
+              <Button size="lg" className="btn-secondary text-lg px-8 py-4 rounded-lg font-semibold">
+                Quero Aprender a Investir
+              </Button>
+            </Link>
           </div>
           <div className="flex justify-center">
             <img 
@@ -285,12 +264,11 @@ function App() {
               </p>
             </div>
 
-            <Button 
-              className="w-full btn-secondary"
-              onClick={() => setCurrentPage('content')}
-            >
-              Quero Aprender Mais
-            </Button>
+            <Link to="/conteudo">
+              <Button className="w-full btn-secondary">
+                Quero Aprender Mais
+              </Button>
+            </Link>
           </CardContent>
         </Card>
       </div>
@@ -374,61 +352,7 @@ function App() {
     </section>
   )
 
-  const Footer = () => (
-    <footer className="bg-primary text-white py-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          <div>
-            <h3 className="text-2xl font-bold mb-4">InvStart</h3>
-            <p className="text-gray-300">
-              Seu primeiro passo nos investimentos. Educação financeira simples e acessível.
-            </p>
-          </div>
-          
-          <div>
-            <h4 className="text-lg font-semibold mb-4">Links Rápidos</h4>
-            <ul className="space-y-2">
-              <li><button onClick={() => setCurrentPage('about')} className="text-gray-300 hover:text-white">Sobre Nós</button></li>
-              <li><button onClick={() => setCurrentPage('content')} className="text-gray-300 hover:text-white">Conteúdo</button></li>
-              <li><button onClick={() => setCurrentPage('tools')} className="text-gray-300 hover:text-white">Ferramentas</button></li>
-              <li><button onClick={() => setCurrentPage('plans')} className="text-gray-300 hover:text-white">Planos</button></li>
-            </ul>
-          </div>
-          
-          <div>
-            <h4 className="text-lg font-semibold mb-4">Contato</h4>
-            <ul className="space-y-2">
-              <li className="flex items-center space-x-2">
-                <Mail size={16} />
-                <span className="text-gray-300">contato@invstart.com</span>
-              </li>
-              <li className="flex items-center space-x-2">
-                <Phone size={16} />
-                <span className="text-gray-300">(11) 99999-9999</span>
-              </li>
-            </ul>
-          </div>
-          
-          <div>
-            <h4 className="text-lg font-semibold mb-4">Redes Sociais</h4>
-            <div className="flex space-x-4">
-              <a href="#" className="text-gray-300 hover:text-white">Instagram</a>
-              <a href="#" className="text-gray-300 hover:text-white">YouTube</a>
-              <a href="#" className="text-gray-300 hover:text-white">TikTok</a>
-            </div>
-          </div>
-        </div>
-        
-        <div className="border-t border-gray-600 mt-8 pt-8 text-center">
-          <p className="text-gray-300">
-            © 2024 InvStart. Todos os direitos reservados.
-          </p>
-        </div>
-      </div>
-    </footer>
-  )
-
-  const HomePage = () => (
+  return (
     <>
       <HeroSection />
       <BenefitsSection />
@@ -436,417 +360,302 @@ function App() {
       <TestimonialsSection />
     </>
   )
+}
 
-  const AboutPage = () => (
-    <div className="py-20">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-primary mb-6">
-            Quem Está Por Trás do InvStart?
-          </h1>
-        </div>
-        
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div>
-            <img 
-              src={segurancaFinanceira} 
-              alt="Segurança Financeira" 
-              className="rounded-lg shadow-lg w-full"
-            />
-          </div>
-          
-          <div>
-            <blockquote className="text-xl text-gray-600 italic mb-6">
-              "Nosso propósito é democratizar o acesso ao mundo dos investimentos, 
-              traduzindo o economês para o dia a dia."
-            </blockquote>
-            
-            <div className="space-y-4">
-              <h3 className="text-2xl font-bold text-primary">Nossa Missão</h3>
-              <p className="text-gray-600">
-                Acreditamos que todos merecem ter acesso à educação financeira de qualidade. 
-                Por isso, criamos o InvStart para tornar os investimentos simples, 
-                seguros e acessíveis para iniciantes.
-              </p>
-              
-              <h3 className="text-2xl font-bold text-primary">Parcerias</h3>
-              <p className="text-gray-600">
-                Trabalhamos em parceria com educadores financeiros renomados e 
-                plataformas oficiais como B3 e Tesouro Direto para garantir 
-                informações sempre atualizadas e confiáveis.
-              </p>
+// Página de Conteúdo
+const ConteudoPage = () => (
+  <div className="min-h-screen bg-gray-50 py-12">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="text-center mb-12">
+        <BookOpen className="h-12 w-12 text-blue-600 mx-auto mb-4" />
+        <h1 className="text-4xl font-bold text-blue-900 mb-4">
+          Aprenda a Investir do Zero
+        </h1>
+        <p className="text-lg text-gray-700">
+          Conteúdo educacional completo para você começar a investir com segurança
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <Card className="card-hover">
+          <CardHeader>
+            <div className="flex items-center mb-4">
+              <BookOpen className="h-8 w-8 text-blue-600 mr-3" />
+              <CardTitle className="text-xl">O que são Renda Fixa e Variável</CardTitle>
             </div>
-          </div>
-        </div>
+          </CardHeader>
+          <CardContent>
+            <CardDescription className="text-gray-600 mb-4">
+              Entenda as diferenças fundamentais entre os tipos de investimento e qual é o melhor para seu perfil.
+            </CardDescription>
+            <Link to="/renda-fixa-variavel">
+              <Button className="w-full bg-blue-900 hover:bg-blue-800">
+                Quero Começar Agora
+              </Button>
+            </Link>
+          </CardContent>
+        </Card>
+
+        <Card className="card-hover">
+          <CardHeader>
+            <div className="flex items-center mb-4">
+              <TrendingUp className="h-8 w-8 text-blue-600 mr-3" />
+              <CardTitle className="text-xl">Tesouro Direto ou CDB?</CardTitle>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <CardDescription className="text-gray-600 mb-4">
+              Compare as principais opções de renda fixa e descubra qual oferece melhor rentabilidade para você.
+            </CardDescription>
+            <Link to="/tesouro-cdb">
+              <Button className="w-full bg-blue-900 hover:bg-blue-800">
+                Quero Começar Agora
+              </Button>
+            </Link>
+          </CardContent>
+        </Card>
+
+        <Card className="card-hover">
+          <CardHeader>
+            <div className="flex items-center mb-4">
+              <DollarSign className="h-8 w-8 text-blue-600 mr-3" />
+              <CardTitle className="text-xl">Começando com R$ 100</CardTitle>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <CardDescription className="text-gray-600 mb-4">
+              Aprenda como dar os primeiros passos nos investimentos mesmo com pouco dinheiro.
+            </CardDescription>
+            <Link to="/comecando-cem">
+              <Button className="w-full bg-blue-900 hover:bg-blue-800">
+                Quero Começar Agora
+              </Button>
+            </Link>
+          </CardContent>
+        </Card>
+
+        <Card className="card-hover">
+          <CardHeader>
+            <div className="flex items-center mb-4">
+              <BookOpen className="h-8 w-8 text-blue-600 mr-3" />
+              <CardTitle className="text-xl">Glossário de Investimentos (A-Z)</CardTitle>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <CardDescription className="text-gray-600 mb-4">
+              Dicionário completo com todos os termos que você precisa conhecer no mundo dos investimentos.
+            </CardDescription>
+            <Link to="/glossario">
+              <Button className="w-full bg-blue-900 hover:bg-blue-800">
+                Quero Começar Agora
+              </Button>
+            </Link>
+          </CardContent>
+        </Card>
+
+        <Card className="card-hover">
+          <CardHeader>
+            <div className="flex items-center mb-4">
+              <Shield className="h-8 w-8 text-blue-600 mr-3" />
+              <CardTitle className="text-xl">Segurança nos Investimentos</CardTitle>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <CardDescription className="text-gray-600 mb-4">
+              Como proteger seu dinheiro e evitar armadilhas comuns no mundo dos investimentos.
+            </CardDescription>
+            <Link to="/seguranca-investimentos">
+              <Button className="w-full bg-blue-900 hover:bg-blue-800">
+                Quero Começar Agora
+              </Button>
+            </Link>
+          </CardContent>
+        </Card>
+
+        <Card className="card-hover">
+          <CardHeader>
+            <div className="flex items-center mb-4">
+              <Users className="h-8 w-8 text-blue-600 mr-3" />
+              <CardTitle className="text-xl">Perfil do Investidor</CardTitle>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <CardDescription className="text-gray-600 mb-4">
+              Descubra seu perfil de risco e monte uma carteira de investimentos adequada para você.
+            </CardDescription>
+            <Link to="/perfil-investidor">
+              <Button className="w-full bg-blue-900 hover:bg-blue-800">
+                Quero Começar Agora
+              </Button>
+            </Link>
+          </CardContent>
+        </Card>
       </div>
     </div>
-  )
+  </div>
+)
 
-  const ContentPage = () => (
-    <div className="py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-primary mb-6">
-            Aprenda a Investir do Zero
-          </h1>
-          <p className="text-xl text-gray-600">
-            Conteúdo educacional completo para sua jornada de investimentos
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <Card className="card-hover">
-            <CardHeader>
-              <img src={iconEducation} alt="Educação" className="w-12 h-12 mb-4" />
-              <CardTitle>O que são Renda Fixa e Variável</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <CardDescription className="mb-4">
-                Entenda as diferenças fundamentais entre os tipos de investimento 
-                e qual é o melhor para seu perfil.
-              </CardDescription>
-              <Button className="w-full btn-primary">
-                Quero Começar Agora
-              </Button>
-            </CardContent>
-          </Card>
-
-          <Card className="card-hover">
-            <CardHeader>
-              <TrendingUp className="w-12 h-12 mb-4 text-primary" />
-              <CardTitle>Tesouro Direto ou CDB?</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <CardDescription className="mb-4">
-                Compare as principais opções de renda fixa e descubra 
-                qual oferece melhor rentabilidade para você.
-              </CardDescription>
-              <Button className="w-full btn-primary">
-                Quero Começar Agora
-              </Button>
-            </CardContent>
-          </Card>
-
-          <Card className="card-hover">
-            <CardHeader>
-              <DollarSign className="w-12 h-12 mb-4 text-primary" />
-              <CardTitle>Começando com R$ 100</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <CardDescription className="mb-4">
-                Aprenda como dar os primeiros passos nos investimentos 
-                mesmo com pouco dinheiro.
-              </CardDescription>
-              <Button className="w-full btn-primary">
-                Quero Começar Agora
-              </Button>
-            </CardContent>
-          </Card>
-
-          <Card className="card-hover">
-            <CardHeader>
-              <BookOpen className="w-12 h-12 mb-4 text-primary" />
-              <CardTitle>Glossário de Investimentos (A-Z)</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <CardDescription className="mb-4">
-                Dicionário completo com todos os termos que você precisa 
-                conhecer no mundo dos investimentos.
-              </CardDescription>
-              <Button className="w-full btn-primary">
-                Quero Começar Agora
-              </Button>
-            </CardContent>
-          </Card>
-
-          <Card className="card-hover">
-            <CardHeader>
-              <Shield className="w-12 h-12 mb-4 text-primary" />
-              <CardTitle>Segurança nos Investimentos</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <CardDescription className="mb-4">
-                Como proteger seu dinheiro e evitar armadilhas comuns 
-                no mundo dos investimentos.
-              </CardDescription>
-              <Button className="w-full btn-primary">
-                Quero Começar Agora
-              </Button>
-            </CardContent>
-          </Card>
-
-          <Card className="card-hover">
-            <CardHeader>
-              <Users className="w-12 h-12 mb-4 text-primary" />
-              <CardTitle>Perfil do Investidor</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <CardDescription className="mb-4">
-                Descubra seu perfil de risco e monte uma carteira 
-                de investimentos adequada para você.
-              </CardDescription>
-              <Button className="w-full btn-primary">
-                Quero Começar Agora
-              </Button>
-            </CardContent>
-          </Card>
-        </div>
+// Página de Ferramentas
+const FerramentasPage = () => (
+  <div className="min-h-screen bg-gray-50 py-12">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="text-center mb-12">
+        <Calculator className="h-12 w-12 text-blue-600 mx-auto mb-4" />
+        <h1 className="text-4xl font-bold text-blue-900 mb-4">
+          Simule e Organize Seus Investimentos
+        </h1>
+        <p className="text-lg text-gray-700">
+          Ferramentas práticas para planejar sua jornada financeira
+        </p>
       </div>
-    </div>
-  )
 
-  const ToolsPage = () => (
-    <div className="py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-primary mb-6">
-            Simule e Organize Seus Investimentos
-          </h1>
-          <p className="text-xl text-gray-600">
-            Ferramentas práticas para planejar sua jornada financeira
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <Card className="card-hover">
-            <CardHeader>
-              <Calculator className="w-12 h-12 mb-4 text-primary" />
-              <CardTitle>Simulador de Renda Fixa</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <CardDescription className="mb-4">
-                Simule investimentos em Tesouro Direto, CDB e outros 
-                produtos de renda fixa.
-              </CardDescription>
-              <Button className="w-full btn-primary">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <Card className="card-hover">
+          <CardHeader>
+            <div className="flex items-center mb-4">
+              <Calculator className="h-8 w-8 text-blue-600 mr-3" />
+              <CardTitle className="text-xl">Simulador de Renda Fixa</CardTitle>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <CardDescription className="text-gray-600 mb-4">
+              Simule investimentos em Tesouro Direto, CDB e outros produtos de renda fixa.
+            </CardDescription>
+            <Link to="/simulador-renda-fixa">
+              <Button className="w-full bg-blue-900 hover:bg-blue-800">
                 Usar Simulador
               </Button>
-            </CardContent>
-          </Card>
+            </Link>
+          </CardContent>
+        </Card>
 
-          <Card className="card-hover">
-            <CardHeader>
-              <TrendingUp className="w-12 h-12 mb-4 text-primary" />
-              <CardTitle>Calculadora de Juros Compostos</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <CardDescription className="mb-4">
-                Veja o poder dos juros compostos e como seu dinheiro 
-                pode crescer ao longo do tempo.
-              </CardDescription>
-              <Button className="w-full btn-primary">
+        <Card className="card-hover">
+          <CardHeader>
+            <div className="flex items-center mb-4">
+              <TrendingUp className="h-8 w-8 text-blue-600 mr-3" />
+              <CardTitle className="text-xl">Calculadora de Juros Compostos</CardTitle>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <CardDescription className="text-gray-600 mb-4">
+              Veja o poder dos juros compostos e como seu dinheiro pode crescer ao longo do tempo.
+            </CardDescription>
+            <Link to="/calculadora-juros">
+              <Button className="w-full bg-blue-900 hover:bg-blue-800">
                 Calcular Juros
               </Button>
-            </CardContent>
-          </Card>
+            </Link>
+          </CardContent>
+        </Card>
 
-          <Card className="card-hover">
-            <CardHeader>
-              <BookOpen className="w-12 h-12 mb-4 text-primary" />
-              <CardTitle>Checklist PDF</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <CardDescription className="mb-4">
-                "O que preciso antes de investir?" - Guia completo 
-                para se preparar para os investimentos.
-              </CardDescription>
-              <Button className="w-full btn-secondary">
-                Download Grátis
-              </Button>
-            </CardContent>
-          </Card>
-        </div>
-      </div>
-    </div>
-  )
-
-  const PlansPage = () => (
-    <div className="py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-primary mb-6">
-            Comece com Nossos Guias e Mentorias
-          </h1>
-          <p className="text-xl text-gray-600">
-            Escolha o plano ideal para sua jornada de investimentos
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          <Card className="card-hover border-2 border-secondary">
-            <CardHeader className="text-center">
-              <CardTitle className="text-2xl text-primary">Guia Gratuito</CardTitle>
-              <div className="text-4xl font-bold text-secondary">Grátis</div>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <h4 className="font-semibold">Guia PDF: "Primeiros Passos no Mundo dos Investimentos"</h4>
-              <ul className="space-y-2 text-gray-600">
-                <li>✓ Conceitos básicos de investimentos</li>
-                <li>✓ Como sair da poupança</li>
-                <li>✓ Primeiros passos práticos</li>
-                <li>✓ Checklist completo</li>
-              </ul>
-              <Button className="w-full btn-secondary">
-                Download Grátis
-              </Button>
-            </CardContent>
-          </Card>
-
-          <Card className="card-hover border-2 border-primary">
-            <CardHeader className="text-center">
-              <CardTitle className="text-2xl text-primary">Curso Express</CardTitle>
-              <div className="text-4xl font-bold text-primary">R$ 197</div>
-              <div className="text-sm text-gray-600">ou 12x de R$ 19,70</div>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <h4 className="font-semibold">Vídeos + Mentoria Individual</h4>
-              <ul className="space-y-2 text-gray-600">
-                <li>✓ 20+ vídeo aulas práticas</li>
-                <li>✓ Mentoria individual de 1h</li>
-                <li>✓ Grupo exclusivo no WhatsApp</li>
-                <li>✓ Planilhas e ferramentas</li>
-                <li>✓ Certificado de conclusão</li>
-                <li>✓ Acesso vitalício</li>
-              </ul>
-              <Button className="w-full btn-primary">
-                Comprar Agora
-              </Button>
-            </CardContent>
-          </Card>
-        </div>
-      </div>
-    </div>
-  )
-
-  const ContactPage = () => (
-    <div className="py-20">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-primary mb-6">
-            Fale com a Gente
-          </h1>
-          <p className="text-xl text-gray-600">
-            Tem dúvidas? Estamos aqui para ajudar!
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          <Card>
-            <CardHeader>
-              <CardTitle>Envie sua Mensagem</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Nome
-                </label>
-                <input
-                  type="text"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
-                  placeholder="Seu nome completo"
-                />
-              </div>
-              
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  E-mail
-                </label>
-                <input
-                  type="email"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
-                  placeholder="seu@email.com"
-                />
-              </div>
-              
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Pergunta
-                </label>
-                <textarea
-                  rows={4}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
-                  placeholder="Como podemos ajudar você?"
-                ></textarea>
-              </div>
-              
-              <Button className="w-full btn-primary">
-                Enviar Mensagem
-              </Button>
-            </CardContent>
-          </Card>
-
-          <div className="space-y-8">
-            <Card>
-              <CardHeader>
-                <CardTitle>Contato Direto</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="flex items-center space-x-3">
-                  <Mail className="text-primary" size={20} />
-                  <span>contato@invstart.com</span>
-                </div>
-                <div className="flex items-center space-x-3">
-                  <Phone className="text-primary" size={20} />
-                  <span>(11) 99999-9999</span>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <CardTitle>Redes Sociais</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="flex flex-col space-y-2">
-                  <a href="#" className="text-primary hover:underline">📱 Instagram: @invstart</a>
-                  <a href="#" className="text-primary hover:underline">🎥 YouTube: InvStart Educação</a>
-                  <a href="#" className="text-primary hover:underline">🎵 TikTok: @invstart</a>
-                </div>
-              </CardContent>
-            </Card>
-
-            <div className="bg-secondary p-6 rounded-lg">
-              <h3 className="font-bold text-primary mb-2">WhatsApp Flutuante</h3>
-              <p className="text-gray-600 mb-4">
-                Precisa de ajuda rápida? Fale conosco pelo WhatsApp!
-              </p>
-              <Button className="btn-primary">
-                Abrir WhatsApp
-              </Button>
+        <Card className="card-hover">
+          <CardHeader>
+            <div className="flex items-center mb-4">
+              <BookOpen className="h-8 w-8 text-blue-600 mr-3" />
+              <CardTitle className="text-xl">Checklist PDF</CardTitle>
             </div>
+          </CardHeader>
+          <CardContent>
+            <CardDescription className="text-gray-600 mb-4">
+              "O que preciso antes de investir?" - Guia completo para se preparar para os investimentos.
+            </CardDescription>
+            <Button 
+              className="w-full bg-green-600 hover:bg-green-700"
+              onClick={() => {
+                const link = document.createElement('a');
+                link.href = '/checklist-investimentos.pdf';
+                link.download = 'InvStart-Checklist-Investimentos.pdf';
+                link.click();
+              }}
+            >
+              Download Grátis
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  </div>
+)
+
+// Footer Component
+const Footer = () => (
+  <footer className="bg-primary text-white py-12">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <h3 className="text-2xl font-bold mb-4">InvStart</h3>
+          <p className="text-gray-300">
+            Seu primeiro passo nos investimentos. Educação financeira simples e acessível.
+          </p>
+        </div>
+        
+        <div>
+          <h4 className="text-lg font-semibold mb-4">Links Rápidos</h4>
+          <ul className="space-y-2">
+            <li><Link to="/sobre" className="text-gray-300 hover:text-white">Sobre Nós</Link></li>
+            <li><Link to="/conteudo" className="text-gray-300 hover:text-white">Conteúdo</Link></li>
+            <li><Link to="/ferramentas" className="text-gray-300 hover:text-white">Ferramentas</Link></li>
+            <li><Link to="/planos" className="text-gray-300 hover:text-white">Planos</Link></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 className="text-lg font-semibold mb-4">Contato</h4>
+          <ul className="space-y-2">
+            <li className="flex items-center">
+              <Mail className="h-4 w-4 mr-2" />
+              <span className="text-gray-300">contato@invstart.com</span>
+            </li>
+            <li className="flex items-center">
+              <Phone className="h-4 w-4 mr-2" />
+              <span className="text-gray-300">(11) 99999-9999</span>
+            </li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 className="text-lg font-semibold mb-4">Redes Sociais</h4>
+          <div className="flex space-x-4">
+            <a href="#" className="text-gray-300 hover:text-white">Instagram</a>
+            <a href="#" className="text-gray-300 hover:text-white">YouTube</a>
+            <a href="#" className="text-gray-300 hover:text-white">TikTok</a>
           </div>
         </div>
       </div>
+      
+      <div className="border-t border-gray-700 mt-8 pt-8 text-center">
+        <p className="text-gray-300">
+          © 2024 InvStart. Todos os direitos reservados.
+        </p>
+      </div>
     </div>
-  )
+  </footer>
+)
 
-  const renderCurrentPage = () => {
-    switch (currentPage) {
-      case 'home':
-        return <HomePage />
-      case 'about':
-        return <AboutPage />
-      case 'content':
-        return <ContentPage />
-      case 'tools':
-        return <ToolsPage />
-      case 'plans':
-        return <PlansPage />
-      case 'contact':
-        return <ContactPage />
-      default:
-        return <HomePage />
-    }
-  }
-
+// Componente principal App
+function App() {
   return (
-    <div className="min-h-screen bg-background">
-      <Header />
-      <main>
-        {renderCurrentPage()}
-      </main>
-      <Footer />
-    </div>
+    <Router>
+      <div className="App">
+        <Header />
+        <main>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/conteudo" element={<ConteudoPage />} />
+            <Route path="/ferramentas" element={<FerramentasPage />} />
+            <Route path="/renda-fixa-variavel" element={<RendaFixaVariavel />} />
+            <Route path="/tesouro-cdb" element={<TesouroCDB />} />
+            <Route path="/comecando-cem" element={<ComecandoCem />} />
+            <Route path="/glossario" element={<Glossario />} />
+            <Route path="/seguranca-investimentos" element={<SegurancaInvestimentos />} />
+            <Route path="/perfil-investidor" element={<PerfilInvestidor />} />
+            <Route path="/simulador-renda-fixa" element={<SimuladorRendaFixa />} />
+            <Route path="/calculadora-juros" element={<CalculadoraJuros />} />
+          </Routes>
+        </main>
+        <Footer />
+      </div>
+    </Router>
   )
 }
 
